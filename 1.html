@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Менің Cloud Сайтым</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f0f2f5;
+}
+
+header{
+    background:#007bff;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    margin-bottom:10px;
+}
+
+.container{
+    width:80%;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    margin-top:20px;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+input{
+    width:70%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 15px;
+    background:green;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-left:10px;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+#result{
+    margin-top:15px;
+    font-weight:bold;
+    color:#007bff;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+    background:#222;
+    color:white;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1>Қош келдіңіз!</h1>
+    <p>Бұл сайт бұлттық сервисте орналастырылған</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Мен туралы</h2>
+        <p>
+            Мен веб-сайт жасауды үйреніп жатырмын. 
+            Бұл жоба HTML, CSS және JavaScript арқылы жасалды.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Кері байланыс</h2>
+
+        <input type="text" id="name" placeholder="Атыңызды енгізіңіз">
+        <button onclick="showMessage()">Жіберу</button>
+
+        <p id="result"></p>
+    </div>
+
+    <div class="card">
+        <h2>Версалка</h2>
+        <textarea id="textInput" placeholder="Мәтінді енгізіңіз" rows="4" style="width:70%; padding:10px; border:1px solid #ccc; border-radius:5px; margin-bottom:10px;"></textarea><br>
+        <button onclick="convertToUppercase()">Версалға айналдыру</button>
+        <p id="uppercaseResult" style="margin-top:15px; font-weight:bold; color:#007bff;"></p>
+    </div>
+
+</div>
+
+<footer>
+    <p>2025 © Менің сайтым</p>
+</footer>
+
+<script>
+function showMessage(){
+
+    let name = document.getElementById("name").value;
+
+    if(name==""){
+        document.getElementById("result").innerHTML="Атыңызды жазыңыз!";
+    }
+    else{
+        document.getElementById("result").innerHTML="Сәлем, " + name + "!";
+    }
+
+}
+
+function convertToUppercase(){
+    let text = document.getElementById("textInput").value;
+    let uppercaseText = text.toUpperCase();
+    document.getElementById("uppercaseResult").innerHTML = uppercaseText;
+}
+</script>
+
+</body>
+</html>
